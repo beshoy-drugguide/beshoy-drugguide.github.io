@@ -179,6 +179,7 @@ body.adv-open{overflow:hidden}
 html[data-dr-bg="1"] body{background:linear-gradient(180deg,#f0e7cf,#e2d5b2) fixed}
 html[data-dr-bg="2"] body{background:linear-gradient(180deg,#eaf3fd,#d3e5f9) fixed}
 html[data-dr-bg="3"] body{background:#fff}
+.release-chip{display:table;margin:.35rem 0;color:var(--ink2);border:1px solid currentColor;border-radius:1rem;padding:.12rem .55rem;font-size:.78rem}
 .mylist .myrow{display:block;padding:.6rem 0;border-bottom:1px solid #00000010}
 .mylist .myhead{width:100%;justify-content:space-between}
 .mylist .myhead a{min-width:0}

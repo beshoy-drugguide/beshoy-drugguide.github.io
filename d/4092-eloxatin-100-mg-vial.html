@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="/style.css?v=57">
+<link rel="stylesheet" href="/style.css?v=58">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#1d3557">
 <link rel="icon" href="/icons/favicon.ico" sizes="any">
@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-title" content="بكام">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="بكام">
-<script src="/app.js?v=51" data-build="20261212163513"></script>
+<script src="/app.js?v=52" data-build="20261212191314"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Drug", "name": "ايلوكساتين 100 مجم فيال", "alternateName": "Eloxatin 100 mg Vial", "activeIngredient": "Oxaliplatin", "manufacturer": {"@type": "Organization", "name": "Sanofi"}, "url": "https://beshoy-drugguide.github.io/d/4092-eloxatin-100-mg-vial.html", "dosageForm": "Injection", "brand": {"@type": "Brand", "name": "بكام"}, "publisher": {"@type": "Organization", "name": "بكام", "url": "https://beshoy-drugguide.github.io/"}, "offers": {"@type": "Offer", "price": 3067.0, "priceCurrency": "EGP", "priceValidUntil": "2026-10-30"}}</script>
 </head>
 <body class="">
@@ -41,6 +41,7 @@
   </div>
 </header>
 <main class="wrap">
+<p class="release-chip" id="bkam-release">الإصدار <bdi>v51</bdi></p>
 <nav class="crumb" aria-label="مسار"><a href="/">الرئيسية</a> <span>›</span> <span>حقن</span> <span>›</span> <span>ايلوكساتين 100 مجم فيال</span></nav><h1>ايلوكساتين 100 مجم فيال</h1><p class="sub">Eloxatin 100 mg Vial</p><figure class="photo"><img src="https://beshoy-drugguide.github.io/bkam-img/f/4092.webp" alt="ايلوكساتين 100 مجم فيال" loading="lazy"><figcaption>صورة من صيدلية <a href="https://drug-zoom.com/drug/24187/eloxatin-vial-100-mg" rel="noopener nofollow" target="_blank">دراج زوم (drug-zoom.com)</a> · تاريخ الجلب ١٢ ديسمبر ٢٠٢٦</figcaption></figure><div class="gimg gimg-photo"><a class="gimg-btn" href="https://www.google.com/search?tbm=isch&q=Eloxatin+100+mg+Vial" target="_blank" rel="noopener nofollow">🔍 شوف صور الدوا على جوجل</a><p class="gimg-note">الصور دي من نتايج بحث جوجل، مش صور عندنا، وممكن متطابقش العلبة اللي في السوق. اتأكد من الاسم والتركيز وحجم العلبة على العلبة نفسها.</p></div><div class="card pricecard"><p class="price">3067 ج.م</p><p class="meta">تاريخ رصد السعر: ٣٠ أكتوبر ٢٠٢٦</p><p class="note">السعر المطبوع على العلبة هو السعر المعتمد.</p></div><p class="rprow"><button type="button" class="rp-btn" id="rpBtn">السعر غلط؟ ابعته</button></p><div class="rp-form" id="rpForm" hidden><label class="rp-lbl">السعر الصح على العلبة (ج.م)<input type="number" inputmode="decimal" step="0.25" min="0" id="rpPrice"></label><label class="rp-lbl">ملاحظة (اختياري)<input type="text" id="rpNote" maxlength="120" placeholder="مثال: العلبة ٣٠ قرص مش ٢٠"></label><div class="rp-actions"><button type="button" class="rp-send" id="rpSend">سجّل التقرير</button><button type="button" class="rp-cancel" id="rpCancel">إلغاء</button></div><p class="rp-msg" id="rpMsg" hidden></p></div>
 <script>
 (function(){
@@ -113,7 +114,7 @@
   <a href="/mydrugs.html" data-k="my"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16v12H4z"/><path d="M9 8V5h6v3"/><path d="M12 12v5M9.5 14.5h5"/></svg>أدويتي</a>
   <a href="/notices.html" data-k="notice"><svg viewBox="0 0 24 24"><path d="M18 8.5a6 6 0 1 0-12 0c0 5-2 6.5-2 6.5h16s-2-1.5-2-6.5"/><path d="M10.3 19.5a2 2 0 0 0 3.4 0"/></svg>إشعارات</a>
 </nav>
-<script src="/app.js?v=51" data-build="20261212163513"></script>
+<script src="/app.js?v=52" data-build="20261212191314"></script>
 <script>
 (function(){
   var p=location.pathname;
@@ -125,7 +126,21 @@
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('/sw.js').catch(function () {});
+    var hadController = Boolean(navigator.serviceWorker.controller);
+    var reloading = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (!hadController || reloading || !navigator.onLine) return;
+      reloading = true;
+      window.location.reload();
+    });
+    function refreshWorker() {
+      navigator.serviceWorker.getRegistration().then(function (reg) {
+        if (reg) return reg.update();
+      }).catch(function () {});
+    }
+    navigator.serviceWorker.register('/sw.js', {updateViaCache:'none'}).then(refreshWorker).catch(function () {});
+    window.addEventListener('pageshow', function (e) { if (e.persisted) refreshWorker(); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) refreshWorker(); });
   });
 }
 (function () {

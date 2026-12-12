@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="/style.css?v=57">
+<link rel="stylesheet" href="/style.css?v=58">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#1d3557">
 <link rel="icon" href="/icons/favicon.ico" sizes="any">
@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-title" content="بكام">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="بكام">
-<script src="/app.js?v=51" data-build="20261212163513"></script>
+<script src="/app.js?v=52" data-build="20261212191314"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Drug", "name": "سباير صن سكرين لوشن حماية من الشمس 100 مل", "alternateName": "Spire Sun Screen Lotion 100 ml", "activeIngredient": "Sun Protection Formula", "manufacturer": {"@type": "Organization", "name": "Cosmopack For Cosmetics / Spire"}, "url": "https://beshoy-drugguide.github.io/d/27400-spire-sun-screen-lotion-100-ml.html", "dosageForm": "Lotion", "brand": {"@type": "Brand", "name": "بكام"}, "publisher": {"@type": "Organization", "name": "بكام", "url": "https://beshoy-drugguide.github.io/"}, "offers": {"@type": "Offer", "price": 95.0, "priceCurrency": "EGP", "priceValidUntil": "2026-10-30"}}</script>
 </head>
 <body class="">
@@ -41,6 +41,7 @@
   </div>
 </header>
 <main class="wrap">
+<p class="release-chip" id="bkam-release">الإصدار <bdi>v51</bdi></p>
 <nav class="crumb" aria-label="مسار"><a href="/">الرئيسية</a> <span>›</span> <span>لوشن</span> <span>›</span> <span>سباير صن سكرين لوشن حماية من الشمس 100 مل</span></nav><h1>سباير صن سكرين لوشن حماية من الشمس 100 مل</h1><p class="sub">Spire Sun Screen Lotion 100 ml</p><div class="ph-tile"><svg viewBox="0 0 64 64" width="74" height="74" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="22" y="24" width="20" height="30" rx="5" fill="#ffffff" stroke="#1d3557" stroke-width="2.5"/>
    <rect x="28" y="12" width="8" height="8" fill="#1d3557"/>
    <path d="M28 12V8h10a4 4 0 0 1 4 4v6" stroke="#1d3557" stroke-width="2.5" fill="none"/>
@@ -116,7 +117,7 @@
   <a href="/mydrugs.html" data-k="my"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16v12H4z"/><path d="M9 8V5h6v3"/><path d="M12 12v5M9.5 14.5h5"/></svg>أدويتي</a>
   <a href="/notices.html" data-k="notice"><svg viewBox="0 0 24 24"><path d="M18 8.5a6 6 0 1 0-12 0c0 5-2 6.5-2 6.5h16s-2-1.5-2-6.5"/><path d="M10.3 19.5a2 2 0 0 0 3.4 0"/></svg>إشعارات</a>
 </nav>
-<script src="/app.js?v=51" data-build="20261212163513"></script>
+<script src="/app.js?v=52" data-build="20261212191314"></script>
 <script>
 (function(){
   var p=location.pathname;
@@ -128,7 +129,21 @@
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('/sw.js').catch(function () {});
+    var hadController = Boolean(navigator.serviceWorker.controller);
+    var reloading = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (!hadController || reloading || !navigator.onLine) return;
+      reloading = true;
+      window.location.reload();
+    });
+    function refreshWorker() {
+      navigator.serviceWorker.getRegistration().then(function (reg) {
+        if (reg) return reg.update();
+      }).catch(function () {});
+    }
+    navigator.serviceWorker.register('/sw.js', {updateViaCache:'none'}).then(refreshWorker).catch(function () {});
+    window.addEventListener('pageshow', function (e) { if (e.persisted) refreshWorker(); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) refreshWorker(); });
   });
 }
 (function () {

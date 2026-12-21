@@ -21,3 +21,16 @@ function priceAlert(){try{
   }).catch(function(){});
 }catch(e){}}
 priceAlert();setTimeout(priceAlert,700);window.addEventListener('focus',priceAlert);})();
+
+/* Bkam — عدّاد زوار مجاني (Google Analytics 4) */
+(function(){try{
+var GA_ID='G-QJ7KYT7Q13';
+if(!GA_ID)return;
+var s=document.createElement('script');s.async=true;
+s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;
+document.head.appendChild(s);
+window.dataLayer=window.dataLayer||[];
+window.gtag=function(){window.dataLayer.push(arguments);};
+window.gtag('js',new Date());
+window.gtag('config',GA_ID,{anonymize_ip:true});
+}catch(e){}})();

@@ -39,16 +39,20 @@ for key, part in slices.items():
 
 assert len(where) == 27633, len(where)
 done = 0; skipped = []
+import re as _re
+NAVRE = _re.compile(r'<nav class="bk-az".*?</nav>\n', _re.S)
 for f, (slug, p, idx) in where.items():
     path = 'd/' + f
     s = open(path, encoding='utf-8').read()
-    if 'class="bk-az"' in s:
-        done += 1; continue
-    i = s.rfind('</body>')
+    s2 = NAVRE.sub('', s)
+    i = s2.rfind('</main>')
+    if i < 0:
+        i = s2.rfind('</body>')
     if i < 0:
         skipped.append(f); continue
     blk = block(slug, p, idx, slices[f'{slug}|{p}'])
-    s = s[:i] + blk + s[i:]
-    open(path, 'w', encoding='utf-8').write(s)
+    s2 = s2[:i] + blk + s2[i:]
+    if s2 != s:
+        open(path, 'w', encoding='utf-8').write(s2)
     done += 1
 print('updated:', done, 'skipped:', len(skipped), skipped[:5])

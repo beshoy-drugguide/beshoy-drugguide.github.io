@@ -1,2 +1,0 @@
-deploy check 2027-01-02 09:00 EET
-Commit made through the signed-in GitHub session (no token) to prove the bkam site publish route works.
